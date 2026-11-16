@@ -1,0 +1,57 @@
+.precios {
+  padding: 1.25rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--superficie);
+}
+
+.precios h2 {
+  margin-top: 0;
+}
+
+.ofertas {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ofertas li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+/* La primera oferta es la más barata: se resalta */
+.ofertas li:first-child .precio strong {
+  color: var(--verde);
+  font-size: 1.25rem;
+}
+
+.ofertas .boton {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.tienda {
+  font-weight: 600;
+}
+
+.precio {
+  text-align: right;
+}
+
+.precio s {
+  color: var(--texto-suave);
+}
+
+.descuento {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--verde);
+  color: var(--fondo);
+  font-size: 0.85rem;
+  font-weight: 700;
+}

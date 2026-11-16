@@ -1,0 +1,88 @@
+/* Estilos generales de toda la aplicación (tema oscuro) */
+
+:root {
+  --fondo: #0f1115;
+  --superficie: #181b22;
+  --superficie-2: #22262f;
+  --borde: #2e333e;
+  --texto: #e8eaf0;
+  --texto-suave: #9aa3b2;
+  --acento: #8b6cff;
+  --verde: #4ade80;
+  --amarillo: #fbbf24;
+  --rojo: #f87171;
+
+  color-scheme: dark; /* barras de desplazamiento y controles del navegador en oscuro */
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  margin: 1.25rem 0 1rem;
+  font-size: 2rem;
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+a {
+  color: var(--acento);
+}
+
+img {
+  display: block;
+}
+
+/* Botones y enlaces con aspecto de botón */
+button,
+.boton {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--acento);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.boton:hover {
+  filter: brightness(1.15);
+}
+
+/* Mensajes */
+.suave {
+  color: var(--texto-suave);
+}
+
+.error {
+  color: var(--rojo);
+}
+
+.aviso {
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid var(--amarillo);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--amarillo) 12%, transparent);
+}
+
+.aviso p {
+  margin: 0.25rem 0;
+}
+
+/* "Datos de RAWG", "Precios de CheapShark" */
+.credito {
+  margin-top: 2rem;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}

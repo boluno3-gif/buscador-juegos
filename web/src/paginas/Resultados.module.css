@@ -1,0 +1,69 @@
+.bienvenida {
+  margin: 4rem auto;
+  max-width: 28rem;
+  color: var(--texto-suave);
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+/* Tantas columnas como quepan, de 220px como mínimo */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--superficie);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.tarjeta:hover,
+.tarjeta:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--acento);
+}
+
+.tarjeta img,
+.sinImagen {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.sinImagen {
+  display: grid;
+  place-items: center;
+  background: var(--superficie-2);
+  font-size: 2.5rem;
+}
+
+.texto {
+  padding: 0.75rem 1rem 1rem;
+}
+
+.texto h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.texto p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.texto .nota {
+  margin-top: 0.4rem;
+  color: var(--amarillo);
+}
