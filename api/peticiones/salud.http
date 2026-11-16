@@ -1,0 +1,7 @@
+# Comprueba que la API está viva.
+# Pulsa "Send Request" encima de la petición.
+
+@api = http://localhost:3000
+
+### Salud
+GET {{api}}/salud

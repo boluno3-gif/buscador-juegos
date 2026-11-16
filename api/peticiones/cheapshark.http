@@ -1,0 +1,16 @@
+# Rutas de prueba de CheapShark (se borrarán en el paso 4).
+# Pulsa "Send Request" encima de cada petición.
+
+@api = http://localhost:3000
+
+### Buscar juegos por título
+GET {{api}}/cheapshark/buscar?titulo=hollow knight
+
+### Precios de un juego (usa un idCheapShark de la búsqueda)
+GET {{api}}/cheapshark/juegos/165363
+
+### Error: búsqueda vacía (400)
+GET {{api}}/cheapshark/buscar?titulo=
+
+### Error: juego que no existe (404)
+GET {{api}}/cheapshark/juegos/999999999
