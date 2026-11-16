@@ -25,6 +25,10 @@ const esquemaFicha = esquemaResumen.extend({
   website: z.string(),
 });
 const esquemaCapturas = z.object({ results: z.array(z.object({ image: z.string() })) });
+const esquemaTiendas = z.object({ results: z.array(z.object({ url: z.string() })) });
+
+// En el enlace de Steam va el número del juego: store.steampowered.com/app/367520
+const NUMERO_STEAM = /store\.steampowered\.com\/app\/(\d+)/;
 
 // Solo sabe hablar con RAWG y devuelve los datos convertidos a nuestros tipos
 export class RawgCliente {
@@ -33,13 +37,16 @@ export class RawgCliente {
     return (respuesta?.results ?? []).map(aResumen);
   }
 
-  // Ficha y capturas se piden a la vez. Devuelve null si el juego no existe.
+  // Ficha, capturas y tiendas se piden a la vez. Devuelve null si el juego no existe.
   async ficha(id: number): Promise<FichaJuego | null> {
-    const [juego, capturas] = await Promise.all([
+    const [juego, capturas, tiendas] = await Promise.all([
       this.pedir(`games/${id}`, {}, esquemaFicha),
       this.pedir(`games/${id}/screenshots`, {}, esquemaCapturas),
+      this.pedir(`games/${id}/stores`, {}, esquemaTiendas),
     ]);
     if (!juego) return null;
+
+    const steam = tiendas?.results.map((tienda) => NUMERO_STEAM.exec(tienda.url)).find(Boolean);
 
     return {
       ...aResumen(juego),
@@ -48,6 +55,7 @@ export class RawgCliente {
       generos: juego.genres.map((genero) => genero.name),
       web: juego.website || null,
       capturas: capturas?.results.map((captura) => captura.image) ?? [],
+      steamAppId: steam?.[1] ?? null,
     };
   }
 

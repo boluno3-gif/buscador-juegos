@@ -1,0 +1,26 @@
+# Búsqueda y ficha de juegos (todo pasa por JuegosFacade).
+# Pulsa "Send Request" encima de cada petición.
+
+@api = http://localhost:3000
+
+### Buscar juegos
+GET {{api}}/juegos?buscar=hollow knight
+
+### Ficha + precios de un juego de RAWG (usa un id de la búsqueda)
+GET {{api}}/juegos/rawg-9767
+
+### Solo precios: juego que viene de CheapShark (cuando RAWG falla)
+GET {{api}}/juegos/cs-165363
+
+### Juego que no se encuentra en CheapShark: ficha sin precios
+# (RAWG no tiene su enlace de Steam y CheapShark solo vende la "Game of the Year Edition")
+GET {{api}}/juegos/rawg-4123
+
+### Error: búsqueda vacía (400)
+GET {{api}}/juegos?buscar=
+
+### Error: id con formato incorrecto (400)
+GET {{api}}/juegos/9767
+
+### Error: juego que no existe (404)
+GET {{api}}/juegos/rawg-999999999

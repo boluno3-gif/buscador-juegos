@@ -21,6 +21,7 @@ export interface FichaJuego extends JuegoResumen {
   generos: string[];
   web: string | null;
   capturas: string[];
+  steamAppId: string | null; // para encontrar el mismo juego en CheapShark
 }
 
 // ---- CheapShark (precios) ----
@@ -51,4 +52,31 @@ export interface PreciosJuego {
   steamAppId: string | null;
   minimoHistorico: { precio: number; fecha: string } | null;
   ofertas: Oferta[];
+}
+
+// ---- Lo que devuelve JuegosFacade (lo que recibirá la web) ----
+
+// Un resultado de búsqueda. El id lleva delante de dónde viene: "rawg-9767" o "cs-165363"
+export interface ResultadoBusqueda {
+  id: string;
+  titulo: string;
+  imagen: string | null;
+  fechaSalida: string | null;
+  nota: number | null;
+  plataformas: string[];
+}
+
+// avisos: qué API ha fallado, si alguna (p. ej. "RAWG no responde")
+export interface RespuestaBusqueda {
+  resultados: ResultadoBusqueda[];
+  avisos: string[];
+}
+
+// La ficha y los precios del juego. Cualquiera de los dos puede faltar:
+// ficha = null si el juego viene de CheapShark; precios = null si no se vende en tiendas de PC
+export interface DetalleJuego {
+  id: string;
+  ficha: FichaJuego | null;
+  precios: PreciosJuego | null;
+  avisos: string[];
 }

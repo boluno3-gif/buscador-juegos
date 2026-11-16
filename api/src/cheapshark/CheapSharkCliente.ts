@@ -28,15 +28,14 @@ export class CheapSharkCliente {
   // Nombres de las tiendas por su id. Se piden la primera vez y se guardan en memoria.
   private tiendas?: Map<string, string>;
 
-  async buscar(titulo: string): Promise<JuegoEnTiendas[]> {
-    const juegos = (await this.pedir("games", { title: titulo, limit: "20" }, esquemaBusqueda)) ?? [];
-    return juegos.map((juego) => ({
-      idCheapShark: juego.gameID,
-      titulo: juego.external,
-      steamAppId: juego.steamAppID,
-      precioMinimo: juego.cheapest,
-      miniatura: juego.thumb,
-    }));
+  // exacto = true: solo los juegos que se llamen exactamente así
+  buscar(titulo: string, exacto = false): Promise<JuegoEnTiendas[]> {
+    return this.listar({ title: titulo, limit: "20", exact: exacto ? "1" : "0" });
+  }
+
+  // Devuelve null si CheapShark no tiene ese juego de Steam
+  async buscarPorSteam(steamAppId: string): Promise<JuegoEnTiendas | null> {
+    return (await this.listar({ steamAppID: steamAppId }))[0] ?? null;
   }
 
   // Devuelve null si el juego no existe
@@ -60,6 +59,17 @@ export class CheapSharkCliente {
         }))
         .sort((a, b) => a.precio - b.precio),
     };
+  }
+
+  private async listar(parametros: Record<string, string>): Promise<JuegoEnTiendas[]> {
+    const juegos = (await this.pedir("games", parametros, esquemaBusqueda)) ?? [];
+    return juegos.map((juego) => ({
+      idCheapShark: juego.gameID,
+      titulo: juego.external,
+      steamAppId: juego.steamAppID,
+      precioMinimo: juego.cheapest,
+      miniatura: juego.thumb,
+    }));
   }
 
   private async nombresTiendas(): Promise<Map<string, string>> {
