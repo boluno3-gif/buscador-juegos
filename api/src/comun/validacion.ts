@@ -15,3 +15,9 @@ export function validar<E extends z.ZodType>(esquema: E, datos: unknown): z.outp
   }
   return resultado.data;
 }
+
+// ?titulo=... en la URL
+export const esquemaTitulo = z.object({ titulo: z.string().trim().min(1, "escribe un título") });
+
+// Los id de la URL llegan como texto: se comprueba que sean solo cifras
+export const esquemaId = z.string().regex(/^\d+$/, "El id debe ser un número");

@@ -1,6 +1,29 @@
 // Tipos propios de la aplicación. Los clientes convierten los datos de cada API a estos tipos,
 // así el resto del código no depende de cómo nombra las cosas RAWG o CheapShark.
 
+// ---- RAWG (ficha del juego) ----
+
+// Un juego encontrado al buscar en RAWG
+export interface JuegoResumen {
+  idRawg: number;
+  titulo: string;
+  fechaSalida: string | null; // "AAAA-MM-DD"
+  imagen: string | null;
+  nota: number | null; // de 0 a 5, según los usuarios de RAWG
+  plataformas: string[];
+  enlaceRawg: string; // RAWG pide enlazar a su web donde se muestren sus datos
+}
+
+// La ficha completa de un juego
+export interface FichaJuego extends JuegoResumen {
+  descripcion: string; // texto plano (suele estar en inglés)
+  notaMetacritic: number | null; // de 0 a 100
+  generos: string[];
+  web: string | null;
+  capturas: string[];
+}
+
+// ---- CheapShark (precios) ----
 // Precios en dólares (USD), que es la moneda que usa CheapShark
 
 // Un juego encontrado al buscar en las tiendas

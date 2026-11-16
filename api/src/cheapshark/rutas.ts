@@ -1,7 +1,6 @@
 import { Router } from "express";
-import { z } from "zod";
 import { ErrorApi } from "../comun/errores.js";
-import { validar } from "../comun/validacion.js";
+import { esquemaId, esquemaTitulo, validar } from "../comun/validacion.js";
 import { CheapSharkCliente } from "./CheapSharkCliente.js";
 
 // RUTAS DE PRUEBA: solo para comprobar que el cliente funciona.
@@ -9,12 +8,9 @@ import { CheapSharkCliente } from "./CheapSharkCliente.js";
 const cliente = new CheapSharkCliente();
 export const rutasCheapShark = Router();
 
-const esquemaBusqueda = z.object({ titulo: z.string().trim().min(1, "escribe un título") });
-const esquemaId = z.string().regex(/^\d+$/, "El id debe ser un número");
-
 // GET /cheapshark/buscar?titulo=hollow knight
 rutasCheapShark.get("/buscar", async (req, res) => {
-  const { titulo } = validar(esquemaBusqueda, req.query);
+  const { titulo } = validar(esquemaTitulo, req.query);
   res.json(await cliente.buscar(titulo));
 });
 
